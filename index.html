@@ -2456,6 +2456,73 @@
       body.dark-mode .contact-cta:hover {
         background-color: #3b82f6;
       }
+      /* Print styles — print only the resume, always light, with natural page breaks */
+      @media print {
+        body {
+          background: #ffffff !important;
+        }
+        .section {
+          display: none !important;
+        }
+        .section#resume {
+          display: block !important;
+        }
+        .sidebar,
+        .menu-toggle,
+        .theme-toggle,
+        .resume-download {
+          display: none !important;
+        }
+        .main-content {
+          padding: 0 !important;
+          box-shadow: none !important;
+          background: #ffffff !important;
+          overflow: visible !important;
+        }
+        #resumeContent {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0.5in !important;
+          background: #ffffff !important;
+          color: #1a1a1a !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+        }
+        #resumeContent .resume-name {
+          color: #1a3a5c !important;
+        }
+        #resumeContent .resume-title {
+          color: #2e86c1 !important;
+        }
+        #resumeContent .resume-section h3 {
+          color: #1a3a5c !important;
+          border-bottom-color: #2e86c1 !important;
+        }
+        #resumeContent .resume-section h4 {
+          color: #333333 !important;
+        }
+        #resumeContent .resume-section p,
+        #resumeContent .resume-section li {
+          color: #444444 !important;
+        }
+        #resumeContent .resume-contact,
+        #resumeContent .resume-contact p {
+          color: #444444 !important;
+        }
+        #resumeContent .resume-section .date-location {
+          color: #777777 !important;
+        }
+        #resumeContent .resume-header {
+          border-bottom-color: #e0e0e0 !important;
+        }
+        #resumeContent .resume-section {
+          page-break-inside: avoid;
+        }
+        #resumeContent .resume-two-column {
+          flex-direction: row !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3145,6 +3212,9 @@
                   <p><i class="fas fa-envelope"></i>gurmud5@gmail.com</p>
                   <p><i class="fas fa-phone"></i>+251 926 108 320</p>
                   <p><i class="fas fa-map-marker-alt"></i>Addis Ababa, Ethiopia</p>
+                  <p><i class="fas fa-globe"></i>Portfolio: gurmudemuma.github.io</p>
+                  <p><i class="fab fa-github"></i>GitHub: github.com/gurmudemuma</p>
+                  <p><i class="fab fa-linkedin"></i>LinkedIn: linkedin.com/in/gurmu-demuma-a846322b1/</p>
                 </div>
               </div>
             </div>
@@ -3152,7 +3222,7 @@
             <div class="resume-section">
               <h3>Professional Summary</h3>
               <p>
-                Computer Science professional currently pursuing a Master's in Cyber Security while working in banking information systems. Combines academic knowledge in advanced security frameworks with hands-on network and system administration experience and practical data management transformation at Ethiopia's largest financial institution.
+                Computer Science graduate and Junior IS Officer III at the Commercial Bank of Ethiopia, with hands-on network and system administration experience from a university data centre, and a record of technical support, troubleshooting, system installation and user training. At Addis Ababa Science and Technology University (AASTU) installed system administration software, configured switches, routers and firewalls, worked on backup systems, and carried out network monitoring and troubleshooting in the main Data Center, Distribution Data Centers and Intranet. At the Commercial Bank of Ethiopia promoted twice within 18 months, supporting and upgrading core systems used across more than 1,800 branches, developing training materials for new software, and improving data quality and system reliability. Now pursuing an MSc in Computer Science (Cyber Security) at the American College of Technology.
               </p>
             </div>
 
@@ -3164,35 +3234,51 @@
                   <h4>Junior IS Officer III</h4>
                   <p class="date-location">Commercial Bank of Ethiopia | Jan 2024 - Present</p>
                   <ul>
-                    <li>Lead data management transformation initiatives</li>
-                    <li>Develop data governance policies bank-wide</li>
-                    <li>Design automated validation processes</li>
-                    <li>Optimize core banking systems</li>
+                    <li>Lead data management transformation initiatives enhancing data quality and accessibility across all branches (1,800+ branches impacted)</li>
+                    <li>Develop and implement bank-wide data governance policies adopted as the organisational standard</li>
+                    <li>Design automated data validation processes, reducing operational errors by 35% and saving 200+ hours</li>
+                    <li>Collaborate with cross-functional teams to optimise core banking systems performance</li>
+                    <li>Analyse complex business requirements and propose innovative technical solutions, with a security-first approach to system design</li>
                   </ul>
 
                   <h4>Junior IS Officer I</h4>
                   <p class="date-location">Commercial Bank of Ethiopia | Jul 2023 - Jan 2024</p>
                   <ul>
-                    <li>Assisted in system upgrades for 1800+ branches</li>
-                    <li>Developed training materials</li>
-                    <li>Participated in data migration projects</li>
+                    <li>Assisted in critical system upgrades affecting all branch operations nationwide</li>
+                    <li>Developed comprehensive training materials for new banking software implementations</li>
+                    <li>Participated in high-stakes data migration projects achieving a 99.8% accuracy rate</li>
+                    <li>Provided expert technical support for core banking systems troubleshooting</li>
+                  </ul>
+
+                  <h4>IS Trainee</h4>
+                  <p class="date-location">Commercial Bank of Ethiopia | Jan 2023 - Jul 2023</p>
+                  <ul>
+                    <li>Gained a comprehensive understanding of banking operations and IT infrastructure</li>
+                    <li>Assisted senior officers in troubleshooting complex technical issues</li>
+                    <li>Participated in system documentation and process improvement projects; supported daily IT operations</li>
                   </ul>
 
                   <h4>Network and System Administration Intern</h4>
-                  <p class="date-location">Addis Ababa Science and Technology University, ICT Directorate | Oct 2021 - Nov 2021</p>
+                  <p class="date-location">Addis Ababa Science and Technology University (AASTU), ICT Directorate | Oct 2021 - Nov 2021</p>
+                  <p>Reference: ICTD/569/21, 5 November 2021.</p>
                   <ul>
-                    <li>Installed system administration software; configured switches, routers and firewalls</li>
-                    <li>Set up backup systems and monitored the network, including Kaspersky protection for the domain controller</li>
+                    <li>Installation of system administration software</li>
+                    <li>Switch, router and firewall configuration</li>
+                    <li>Protecting data using the backup system</li>
+                    <li>Network monitoring and troubleshooting, including installing Kaspersky protection for the domain controller</li>
                   </ul>
                 </div>
 
                 <div class="resume-section">
                   <h3>Education</h3>
                   <h4>MSc in Computer Science (Cyber Security)</h4>
-                  <p class="date-location">American College of Technology | 2024 - Present</p>
+                  <p class="date-location">American College of Technology (ACT) | 2024 - Present (in progress)</p>
+                  <p>Focus areas: network security, threat intelligence, penetration testing, security frameworks, advanced cryptography and risk assessment.</p>
 
                   <h4>BSc in Computer Science</h4>
                   <p class="date-location">Gambella University | 2018 - 2022</p>
+                  <p>Recorded in the Head of Computer Science Department's recommendation letter as the student with the second highest score from the university.</p>
+                  <p>Capstone project: Web-based Civil and Vital Event Registration System — secure user authentication, data validation and admin interfaces, built with Django, PostgreSQL, JavaScript and REST APIs.</p>
                 </div>
               </div>
 
@@ -3200,36 +3286,51 @@
                 <div class="resume-section">
                   <h3>Technical Skills</h3>
                   <ul>
-                    <li><strong>Programming:</strong> Python, SQL, JavaScript</li>
-                    <li><strong>Cyber Security:</strong> Network Security, Penetration Testing</li>
-                    <li><strong>Database:</strong> MySQL, PostgreSQL</li>
-                    <li><strong>Banking IT:</strong> Core Systems, Data Governance</li>
-                    <li><strong>Network &amp; Systems:</strong> Switch/Router/Firewall Configuration, System Administration, Backup Systems</li>
-                    <li><strong>Tools:</strong> Git, Linux, Docker</li>
+                    <li><strong>Networks &amp; systems:</strong> network security, switch/router/firewall configuration, network monitoring and troubleshooting, system administration, backup systems, Linux</li>
+                    <li><strong>ICT support:</strong> software installation and configuration, hardware and system troubleshooting, user support and training, system documentation</li>
+                    <li><strong>Cyber security:</strong> penetration testing, threat analysis, security frameworks, risk assessment</li>
+                    <li><strong>Programming:</strong> Python, SQL, JavaScript, Django/Flask, REST APIs</li>
+                    <li><strong>Data &amp; databases:</strong> database design, MySQL, PostgreSQL, data governance, process automation, system integration</li>
+                    <li><strong>Banking IT:</strong> core banking systems, financial data analysis, compliance management, change management</li>
+                    <li><strong>Tools:</strong> Git, Docker, CLI tools, cloud platforms, analytics tools</li>
                   </ul>
                 </div>
 
                 <div class="resume-section">
                   <h3>Certifications</h3>
                   <ul>
-                    <li>IBM Data Science Professional</li>
-                    <li>Python for Financial Analysis</li>
-                    <li>Advanced Change Management</li>
-                    <li>Storytelling & Governance</li>
+                    <li>IBM Data Science Professional Certificate — Coursera, 2024</li>
+                    <li>Influencing: Storytelling, Change Management &amp; Governance — Macquarie University (Coursera), 2024</li>
+                    <li>Python and Statistics for Financial Analysis — Coursera, 2023</li>
+                    <li>Advanced Change Management — KPMG, 2023</li>
+                    <li>Python Programming Certificate — Coursera, 2023</li>
                   </ul>
                 </div>
 
                 <div class="resume-section">
                   <h3>Key Achievements</h3>
                   <ul>
-                    <li>Improved data quality significantly</li>
-                    <li>Reduced processing errors substantially</li>
-                    <li>Promoted twice within 18 months</li>
-                    <li>Developed automation saving 200+ hours</li>
+                    <li>Promoted twice within 18 months at the Commercial Bank of Ethiopia, from IS Trainee to Junior IS Officer III</li>
+                    <li>Data management and validation work supporting more than 1,800 branches</li>
+                    <li>Data migration projects completed at a 99.8% accuracy rate</li>
+                    <li>Automated data validation reducing operational errors by 35% and saving 200+ hours</li>
                     <li>Second highest score from Gambella University</li>
                   </ul>
                 </div>
               </div>
+            </div>
+
+            <div class="resume-section">
+              <h3>References</h3>
+              <h4>Mr. Eyoas Atnafu</h4>
+              <p class="date-location">Head of Computer Science Department, Gambella University</p>
+              <p>Eyoatnafu123@gmail.com | +251 924 010 204</p>
+              <h4>Dr. Asrat Mulatu (Ph.D.)</h4>
+              <p class="date-location">Acting ICT Director, Addis Ababa Science and Technology University</p>
+              <p>ictd@aastu.edu.et</p>
+              <h4>Mr. Abebe Alambo Tona</h4>
+              <p class="date-location">Lecturer (Master's Degree in Computer Science), Gambella University</p>
+              <p>abebealambo@gmail.com | +251 911 500 918, +251 917 190 502</p>
             </div>
           </div>
         </div>
@@ -3526,61 +3627,68 @@
         document.getElementById("downloadResume").addEventListener("click", function(e) {
           e.preventDefault();
 
-          // Generate and download PDF resume in dark mode - full page coverage
+          // Generate and download PDF resume — always light, paginated
           const element = document.getElementById("resumeContent");
-          
-          // Ensure dark mode is active for PDF generation
+
+          // Force light theme for the capture so the PDF is always white-background
           const wasDarkMode = document.body.classList.contains("dark-mode");
-          if (!wasDarkMode) {
-            document.body.classList.add("dark-mode");
+          if (wasDarkMode) {
+            document.body.classList.remove("dark-mode");
           }
-          
+
           // Store original styles
           const originalPadding = element.style.padding;
           const originalMargin = element.style.margin;
           const originalBoxShadow = element.style.boxShadow;
           const originalBorderRadius = element.style.borderRadius;
-          const originalMinHeight = element.style.minHeight;
-          
-          // Adjust styles for full page coverage - no white margins
+          const originalBackground = element.style.background;
+          const originalColor = element.style.color;
+
           element.style.padding = '0.5in';
           element.style.margin = '0';
           element.style.boxShadow = 'none';
           element.style.borderRadius = '0';
-          element.style.minHeight = '10.8in';
-          
+          element.style.background = '#ffffff';
+          element.style.color = '#1a1a1a';
+
           const opt = {
-            margin: 0,
+            margin: 0.5,
             filename: 'Gurmu_Demuma_Resume.pdf',
-            image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { 
-              scale: 1.5,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+              scale: 2,
               useCORS: true,
-              logging: false
+              logging: false,
+              backgroundColor: '#ffffff'
             },
-            jsPDF: { 
-              unit: 'in', 
-              format: 'letter', 
+            jsPDF: {
+              unit: 'in',
+              format: 'letter',
               orientation: 'portrait',
               compress: true
             },
-            pagebreak: { mode: 'avoid-all' }
+            pagebreak: { mode: ['css', 'legacy'] }
           };
-          
-          html2pdf().set(opt).from(element).save().then(() => {
-            // Restore original styles
+
+          const restoreStyles = function() {
             element.style.padding = originalPadding;
             element.style.margin = originalMargin;
             element.style.boxShadow = originalBoxShadow;
             element.style.borderRadius = originalBorderRadius;
-            element.style.minHeight = originalMinHeight;
-            
-            // Restore original mode after PDF generation
-            if (!wasDarkMode) {
-              document.body.classList.remove("dark-mode");
+            element.style.background = originalBackground;
+            element.style.color = originalColor;
+            if (wasDarkMode) {
+              document.body.classList.add("dark-mode");
             }
+          };
+
+          html2pdf().set(opt).from(element).save().then(restoreStyles).catch(function() {
+            restoreStyles();
+            alert("The resume download failed. Please contact me by email at gurmud5@gmail.com and I will send you my CV.");
           });
         });
+
+        
 
         
         // Contact Form

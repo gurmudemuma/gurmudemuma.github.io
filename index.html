@@ -50,6 +50,14 @@
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
+      html {
+        scroll-padding-top: 70px;
+      }
+
+      .section {
+        scroll-margin-top: 70px;
+      }
+
       /* Professional Dark Mode Color Palette */
       :root {
         --primary-color: #2c3e50;
@@ -1657,7 +1665,7 @@
         }
 
         .main-content {
-          padding: 1.5rem;
+          padding: 70px 1.5rem 1.5rem;
         }
 
         .hero-title {
@@ -2204,7 +2212,7 @@
         }
 
         .main-content {
-          padding: 1.5rem;
+          padding: 70px 1.5rem 1.5rem;
         }
 
         .profile-img {
@@ -2547,7 +2555,7 @@
               <div class="about-story">
                 <h3>My Journey</h3>
                 <p>
-                  I began my IT career as a network and system administration intern at Addis Ababa Science and Technology University, working in the university's Data Center and campus network. I then joined Commercial Bank of Ethiopia as an IS trainee and advanced to Officer III within 18 months, leading data transformation initiatives affecting over 1800 bank branches. My dual focus on practical banking applications and academic cyber security study allows me to bridge security frameworks with real-world financial systems.
+                  I began my IT career as a network and system administration intern at Addis Ababa Science and Technology University (AASTU), working in the university's Data Center and campus network. I then joined Commercial Bank of Ethiopia as an IS trainee and advanced to Officer III within 18 months, leading data transformation initiatives affecting over 1800 bank branches. My dual focus on practical banking applications and academic cyber security study allows me to bridge security frameworks with real-world financial systems.
                 </p>
               </div>
 
@@ -2678,7 +2686,7 @@
                 <div class="experience-period">Oct 2021 - Nov 2021</div>
               </div>
               <h3 class="experience-title">Network and System Administration Intern</h3>
-              <h4 class="experience-company">Addis Ababa Science and Technology University — ICT Directorate</h4>
+              <h4 class="experience-company">Addis Ababa Science and Technology University (AASTU) — ICT Directorate</h4>
               
               <div class="experience-content">
                 <h5>Key Contributions</h5>
@@ -3135,7 +3143,7 @@
                 </p>
                 <div class="resume-contact">
                   <p><i class="fas fa-envelope"></i>gurmud5@gmail.com</p>
-                  <p><i class="fas fa-phone"></i>+2519-26-10-8320</p>
+                  <p><i class="fas fa-phone"></i>+251 926 108 320</p>
                   <p><i class="fas fa-map-marker-alt"></i>Addis Ababa, Ethiopia</p>
                 </div>
               </div>
@@ -3347,7 +3355,7 @@
                     </div>
                     <div class="contact-details">
                       <span class="contact-label">Phone</span>
-                      <a href="tel:+251926108320" class="contact-value">+2519-26-10-8320</a>
+                      <a href="tel:+251926108320" class="contact-value">+251 926 108 320</a>
                     </div>
                   </div>
                   
@@ -3496,122 +3504,84 @@
           }
         });
         
-        // Certificate Access Request Function with Password Protection
+        // Certificate Access — open the certificate file directly in a new tab
         window.requestCertificateAccess = function(certificateName) {
-          const password = prompt("Enter password to access certificate (or click Cancel to request access):");
-          
-          if (password === null) {
-            // User clicked Cancel - redirect to contact
-            alert("To access the \"" + certificateName + "\" certificate, please contact me first through the contact form or email. I'll be happy to share it with you!");
-            document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
-            document.querySelector('.nav-item[data-section="contact"]').classList.add("active");
-            document.querySelectorAll(".section").forEach((section) => section.classList.remove("active"));
-            document.getElementById("contact").classList.add("active");
-            const subjectField = document.getElementById("subject");
-            if (subjectField) subjectField.value = "Request for " + certificateName;
-            document.getElementById("contact").scrollIntoView({ behavior: 'smooth' });
-            return;
-          }
-          
-          // Check password (change "gurmu2024" to your preferred password)
-          if (password === "gurmu2024") {
-            // Map certificate names to file paths
-            const certFiles = {
+          const certFiles = {
               "IBM Data Science Professional Certificate": "My-certificates/Data science_certificate.pdf",
               "Python and Statistics for Financial Analysis": "My-certificates/Python and statistics For Financial Analysis.pdf",
               "Influencing: Storytelling, Change Management & Governance": "My-certificates/English Communication_certificate.pdf",
               "Advanced Change Management": "My-certificates/KPMG-Advanced Change management.jpg",
               "Python Programming Certificate": "My-certificates/Python_certificate.pdf"
-            };
-            
-            const filePath = certFiles[certificateName];
-            if (filePath) {
-              window.open(filePath, '_blank');
-            } else {
-              alert("Certificate file not found.");
-            }
+            };;
+
+          const filePath = certFiles[certificateName];
+          if (filePath) {
+            window.open(filePath, '_blank');
           } else {
-            alert("Incorrect password. Please contact me to request access.");
+            alert("Certificate file not found.");
           }
         };
         
-        // Request Resume Access with Password Protection
+        // Download Resume — generate and download the PDF directly
         document.getElementById("downloadResume").addEventListener("click", function(e) {
           e.preventDefault();
+
+          // Generate and download PDF resume in dark mode - full page coverage
+          const element = document.getElementById("resumeContent");
           
-          const password = prompt("Enter password to download resume (or click Cancel to request access):");
-          
-          if (password === null) {
-            // User clicked Cancel - redirect to contact
-            alert("To access my resume and certificates, please contact me first through the contact form or email. I'll be happy to share them with you!");
-            document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
-            document.querySelector('.nav-item[data-section="contact"]').classList.add("active");
-            document.querySelectorAll(".section").forEach((section) => section.classList.remove("active"));
-            document.getElementById("contact").classList.add("active");
-            document.getElementById("contact").scrollIntoView({ behavior: 'smooth' });
-            return;
+          // Ensure dark mode is active for PDF generation
+          const wasDarkMode = document.body.classList.contains("dark-mode");
+          if (!wasDarkMode) {
+            document.body.classList.add("dark-mode");
           }
           
-          // Check password (change "gurmu2024" to your preferred password)
-          if (password === "gurmu2024") {
-            // Generate and download PDF resume in dark mode - full page coverage
-            const element = document.getElementById("resumeContent");
+          // Store original styles
+          const originalPadding = element.style.padding;
+          const originalMargin = element.style.margin;
+          const originalBoxShadow = element.style.boxShadow;
+          const originalBorderRadius = element.style.borderRadius;
+          const originalMinHeight = element.style.minHeight;
+          
+          // Adjust styles for full page coverage - no white margins
+          element.style.padding = '0.5in';
+          element.style.margin = '0';
+          element.style.boxShadow = 'none';
+          element.style.borderRadius = '0';
+          element.style.minHeight = '10.8in';
+          
+          const opt = {
+            margin: 0,
+            filename: 'Gurmu_Demuma_Resume.pdf',
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { 
+              scale: 1.5,
+              useCORS: true,
+              logging: false
+            },
+            jsPDF: { 
+              unit: 'in', 
+              format: 'letter', 
+              orientation: 'portrait',
+              compress: true
+            },
+            pagebreak: { mode: 'avoid-all' }
+          };
+          
+          html2pdf().set(opt).from(element).save().then(() => {
+            // Restore original styles
+            element.style.padding = originalPadding;
+            element.style.margin = originalMargin;
+            element.style.boxShadow = originalBoxShadow;
+            element.style.borderRadius = originalBorderRadius;
+            element.style.minHeight = originalMinHeight;
             
-            // Ensure dark mode is active for PDF generation
-            const wasDarkMode = document.body.classList.contains("dark-mode");
+            // Restore original mode after PDF generation
             if (!wasDarkMode) {
-              document.body.classList.add("dark-mode");
+              document.body.classList.remove("dark-mode");
             }
-            
-            // Store original styles
-            const originalPadding = element.style.padding;
-            const originalMargin = element.style.margin;
-            const originalBoxShadow = element.style.boxShadow;
-            const originalBorderRadius = element.style.borderRadius;
-            const originalMinHeight = element.style.minHeight;
-            
-            // Adjust styles for full page coverage - no white margins
-            element.style.padding = '0.5in';
-            element.style.margin = '0';
-            element.style.boxShadow = 'none';
-            element.style.borderRadius = '0';
-            element.style.minHeight = '10.8in';
-            
-            const opt = {
-              margin: 0,
-              filename: 'Gurmu_Demuma_Resume.pdf',
-              image: { type: 'jpeg', quality: 0.95 },
-              html2canvas: { 
-                scale: 1.5,
-                useCORS: true,
-                logging: false
-              },
-              jsPDF: { 
-                unit: 'in', 
-                format: 'letter', 
-                orientation: 'portrait',
-                compress: true
-              },
-              pagebreak: { mode: 'avoid-all' }
-            };
-            
-            html2pdf().set(opt).from(element).save().then(() => {
-              // Restore original styles
-              element.style.padding = originalPadding;
-              element.style.margin = originalMargin;
-              element.style.boxShadow = originalBoxShadow;
-              element.style.borderRadius = originalBorderRadius;
-              element.style.minHeight = originalMinHeight;
-              
-              // Restore original mode after PDF generation
-              if (!wasDarkMode) {
-                document.body.classList.remove("dark-mode");
-              }
-            });
-          } else {
-            alert("Incorrect password. Please contact me to request access.");
-          }
+          });
         });
+
         
         // Contact Form
         document.getElementById("contactForm").addEventListener("submit", function(e) {
@@ -3684,5 +3654,8 @@
         }
       });
     </script>
+    <footer style="text-align: center; padding: 1.5rem 1rem; background-color: var(--primary-color); color: #ffffff; font-size: 0.9rem;">
+      <p>© 2026 Gurmu Demuma · Junior IS Officer III, Commercial Bank of Ethiopia · Addis Ababa, Ethiopia</p>
+    </footer>
   </body>
 </html>

@@ -1311,12 +1311,34 @@
         margin: 0 0 2px 0;
         line-height: 1.35;
       }
+      /* Resume capture: keep every column inside the printable Letter width
+         (7.7in usable at 0.4in margins = 739px at 96dpi). Border-box sizing
+         makes the capture width include padding, so nothing runs off the
+         right edge of the PDF. Long lines wrap instead of overflowing. */
+      #resumeContent,
+      #resumeContent * {
+        box-sizing: border-box;
+      }
+      #resumeContent .resume-column,
+      #resumeContent .resume-contact-line,
+      #resumeContent .resume-ref-line,
+      #resumeContent .resume-header-text,
+      #resumeContent li,
+      #resumeContent p {
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      #resumeContent .resume-header-text {
+        min-width: 0;
+      }
       #resumeContent.resume-capture {
-        width: 800px;
-        max-width: 800px;
+        width: 720px;
+        max-width: 720px;
+        padding: 24px;
       }
       #resumeContent.resume-capture .resume-two-column {
         flex-direction: row !important;
+        gap: 16px;
       }
       #resumeContent.resume-capture .resume-header {
         flex-direction: row !important;
@@ -3655,7 +3677,7 @@
           // Force light theme and desktop-width layout for the capture so the PDF is always one white-background page
           element.classList.add("resume-capture");
           const originalWidth = element.style.width;
-          element.style.width = '800px';
+          element.style.width = '720px';
           const wasDarkMode = document.body.classList.contains("dark-mode");
           if (wasDarkMode) {
             document.body.classList.remove("dark-mode");

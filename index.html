@@ -1283,8 +1283,8 @@
         max-width: 800px;
         margin: 20px auto;
         font-family: 'Lato', "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        font-size: 10pt;
-        line-height: 1.4;
+        font-size: 10px;
+        line-height: 1.35;
         color: #444;
         background-color: #fff;
         padding: 30px;
@@ -1292,17 +1292,52 @@
         border-radius: 8px;
       }
 
+      /* One-page resume: compact type, tight spacing, fixed capture width */
+      .resume-contact-line {
+        font-size: 9px;
+        color: #555;
+        line-height: 1.4;
+        margin: 2px 0 0 0;
+      }
+      .resume-ref {
+        font-size: 9px;
+        color: #777;
+        font-style: italic;
+        margin: 0 0 2px 0;
+        line-height: 1.35;
+      }
+      .resume-ref-line {
+        font-size: 10px;
+        margin: 0 0 2px 0;
+        line-height: 1.35;
+      }
+      #resumeContent.resume-capture {
+        width: 800px;
+        max-width: 800px;
+      }
+      #resumeContent.resume-capture .resume-two-column {
+        flex-direction: row !important;
+      }
+      #resumeContent.resume-capture .resume-header {
+        flex-direction: row !important;
+        text-align: left !important;
+      }
+      #resumeContent.resume-capture .resume-photo {
+        margin-right: 20px !important;
+        margin-bottom: 0 !important;
+      }
+
       .resume-header {
         display: flex;
         align-items: flex-start;
-        margin-bottom: 18px;
-        padding-bottom: 14px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
         border-bottom: 1px solid #e0e0e0;
       }
 
       .resume-photo {
-        width: 85px !important;
-        height: 85px !important;
+        width: 70px !important;
+        height: 70px !important;
         border-radius: 50%;
         object-fit: cover;
         border: 3px solid var(--secondary-color);
@@ -1318,7 +1353,7 @@
       }
 
       .resume-name {
-        font-size: 22pt;
+        font-size: 20px;
         margin: 0 0 3px 0;
         color: var(--primary-color);
         font-weight: 700;
@@ -1326,7 +1361,7 @@
       }
 
       .resume-title {
-        font-size: 10.5pt;
+        font-size: 11px;
         margin: 0 0 8px 0;
         color: var(--secondary-color);
         font-weight: 400;
@@ -1351,13 +1386,13 @@
       }
 
       .resume-section {
-        margin-bottom: 12px;
+        margin-bottom: 7px;
         page-break-inside: avoid;
       }
 
       .resume-section h3 {
-        font-size: 12pt;
-        margin-bottom: 8px;
+        font-size: 11px;
+        margin-bottom: 5px;
         color: var(--primary-color);
         font-weight: 700;
         text-transform: uppercase;
@@ -1368,22 +1403,22 @@
       }
 
       .resume-section h4 {
-        font-size: 10pt;
-        margin: 0 0 2px 0;
+        font-size: 10px;
+        margin: 6px 0 1px 0;
         font-weight: 700;
         color: #333;
       }
       
       .resume-section .date-location {
-        font-size: 9pt;
+        font-size: 9px;
         color: #777;
-        margin-bottom: 4px;
+        margin-bottom: 2px;
         font-style: italic;
       }
 
       .resume-section p, .resume-section ul {
-        margin: 0 0 8px 0;
-        font-size: 9.5pt;
+        margin: 0 0 4px 0;
+        font-size: 10px;
         color: #555;
       }
 
@@ -1393,14 +1428,14 @@
       }
 
       .resume-section li {
-        margin-bottom: 3px;
-        line-height: 1.4;
+        margin-bottom: 1px;
+        line-height: 1.35;
       }
 
       .resume-two-column {
         display: flex;
         flex-wrap: nowrap;
-        gap: 24px;
+        gap: 20px;
       }
 
       .resume-column {
@@ -2123,8 +2158,8 @@
       /* Print-specific improvements */
       @media print {
         #resumeContent {
-          padding: 0.5in;
-          font-size: 11px;
+          padding: 0.4in;
+          font-size: 10px;
         }
 
         .resume-header {
@@ -2137,23 +2172,27 @@
         }
 
         .resume-name {
-          font-size: 18px;
+          font-size: 20px;
         }
 
         .resume-title {
-          font-size: 12px;
+          font-size: 11px;
         }
 
         .resume-contact {
-          font-size: 10px;
+          font-size: 9px;
+        }
+
+        .resume-contact-line {
+          font-size: 9px;
         }
 
         .resume-section h3 {
-          font-size: 13px;
+          font-size: 11px;
         }
 
         .resume-section h4 {
-          font-size: 11px;
+          font-size: 10px;
         }
 
         .resume-section ul {
@@ -3208,21 +3247,16 @@
                 <p class="resume-title">
                   Junior IS Officer III at Commercial Bank of Ethiopia | MSc Student in Cyber Security
                 </p>
-                <div class="resume-contact">
-                  <p><i class="fas fa-envelope"></i>gurmud5@gmail.com</p>
-                  <p><i class="fas fa-phone"></i>+251 926 108 320</p>
-                  <p><i class="fas fa-map-marker-alt"></i>Addis Ababa, Ethiopia</p>
-                  <p><i class="fas fa-globe"></i>Portfolio: gurmudemuma.github.io</p>
-                  <p><i class="fab fa-github"></i>GitHub: github.com/gurmudemuma</p>
-                  <p><i class="fab fa-linkedin"></i>LinkedIn: linkedin.com/in/gurmu-demuma-a846322b1/</p>
-                </div>
+                <p class="resume-contact-line">
+                  gurmud5@gmail.com | +251 926 108 320 | Addis Ababa, Ethiopia | gurmudemuma.github.io | github.com/gurmudemuma | linkedin.com/in/gurmu-demuma-a846322b1/
+                </p>
               </div>
             </div>
 
             <div class="resume-section">
               <h3>Professional Summary</h3>
               <p>
-                Computer Science graduate and Junior IS Officer III at the Commercial Bank of Ethiopia, with hands-on network and system administration experience from a university data centre, and a record of technical support, troubleshooting, system installation and user training. At Addis Ababa Science and Technology University (AASTU) installed system administration software, configured switches, routers and firewalls, worked on backup systems, and carried out network monitoring and troubleshooting in the main Data Center, Distribution Data Centers and Intranet. At the Commercial Bank of Ethiopia promoted twice within 18 months, supporting and upgrading core systems used across more than 1,800 branches, developing training materials for new software, and improving data quality and system reliability. Now pursuing an MSc in Computer Science (Cyber Security) at the American College of Technology.
+                Computer Science graduate and Junior IS Officer III at the Commercial Bank of Ethiopia, with hands-on network and system administration experience from a university data centre and a record of technical support, troubleshooting and user training. Promoted twice in 18 months while supporting core systems across 1,800+ branches; now pursuing an MSc in Computer Science (Cyber Security) at the American College of Technology.
               </p>
             </div>
 
@@ -3234,38 +3268,33 @@
                   <h4>Junior IS Officer III</h4>
                   <p class="date-location">Commercial Bank of Ethiopia | Jan 2024 - Present</p>
                   <ul>
-                    <li>Lead data management transformation initiatives enhancing data quality and accessibility across all branches (1,800+ branches impacted)</li>
-                    <li>Develop and implement bank-wide data governance policies adopted as the organisational standard</li>
-                    <li>Design automated data validation processes, reducing operational errors by 35% and saving 200+ hours</li>
-                    <li>Collaborate with cross-functional teams to optimise core banking systems performance</li>
-                    <li>Analyse complex business requirements and propose innovative technical solutions, with a security-first approach to system design</li>
+                    <li>Lead data transformation across 1,800+ bank branches</li>
+                    <li>Bank-wide data governance policies adopted as standard</li>
+                    <li>Automated validation, reducing errors by 35% and saving 200+ hours</li>
                   </ul>
 
                   <h4>Junior IS Officer I</h4>
                   <p class="date-location">Commercial Bank of Ethiopia | Jul 2023 - Jan 2024</p>
                   <ul>
-                    <li>Assisted in critical system upgrades affecting all branch operations nationwide</li>
-                    <li>Developed comprehensive training materials for new banking software implementations</li>
-                    <li>Participated in high-stakes data migration projects achieving a 99.8% accuracy rate</li>
-                    <li>Provided expert technical support for core banking systems troubleshooting</li>
+                    <li>System upgrades across all branches nationwide</li>
+                    <li>Training materials for new banking software</li>
+                    <li>Data migration at 99.8% accuracy; expert core-banking support</li>
                   </ul>
 
                   <h4>IS Trainee</h4>
                   <p class="date-location">Commercial Bank of Ethiopia | Jan 2023 - Jul 2023</p>
                   <ul>
-                    <li>Gained a comprehensive understanding of banking operations and IT infrastructure</li>
-                    <li>Assisted senior officers in troubleshooting complex technical issues</li>
-                    <li>Participated in system documentation and process improvement projects; supported daily IT operations</li>
+                    <li>Banking operations, IT infrastructure and troubleshooting</li>
+                    <li>System documentation and process improvement projects</li>
                   </ul>
 
                   <h4>Network and System Administration Intern</h4>
                   <p class="date-location">Addis Ababa Science and Technology University (AASTU), ICT Directorate | Oct 2021 - Nov 2021</p>
-                  <p>Reference: ICTD/569/21, 5 November 2021.</p>
+                  <p class="resume-ref">Reference: ICTD/569/21, 5 November 2021.</p>
                   <ul>
-                    <li>Installation of system administration software</li>
+                    <li>System administration software installation</li>
                     <li>Switch, router and firewall configuration</li>
-                    <li>Protecting data using the backup system</li>
-                    <li>Network monitoring and troubleshooting, including installing Kaspersky protection for the domain controller</li>
+                    <li>Backup systems, network monitoring, Kaspersky protection</li>
                   </ul>
                 </div>
 
@@ -3273,12 +3302,12 @@
                   <h3>Education</h3>
                   <h4>MSc in Computer Science (Cyber Security)</h4>
                   <p class="date-location">American College of Technology (ACT) | 2024 - Present (in progress)</p>
-                  <p>Focus areas: network security, threat intelligence, penetration testing, security frameworks, advanced cryptography and risk assessment.</p>
+                  <p>Focus: network security, threat intelligence, penetration testing, security frameworks, cryptography, risk assessment.</p>
 
                   <h4>BSc in Computer Science</h4>
                   <p class="date-location">Gambella University | 2018 - 2022</p>
-                  <p>Recorded in the Head of Computer Science Department's recommendation letter as the student with the second highest score from the university.</p>
-                  <p>Capstone project: Web-based Civil and Vital Event Registration System — secure user authentication, data validation and admin interfaces, built with Django, PostgreSQL, JavaScript and REST APIs.</p>
+                  <p>Second highest score from Gambella University.</p>
+                  <p>Capstone: Web-based Civil and Vital Event Registration System (Django, PostgreSQL, JavaScript, REST APIs).</p>
                 </div>
               </div>
 
@@ -3310,11 +3339,10 @@
                 <div class="resume-section">
                   <h3>Key Achievements</h3>
                   <ul>
-                    <li>Promoted twice within 18 months at the Commercial Bank of Ethiopia, from IS Trainee to Junior IS Officer III</li>
-                    <li>Data management and validation work supporting more than 1,800 branches</li>
-                    <li>Data migration projects completed at a 99.8% accuracy rate</li>
-                    <li>Automated data validation reducing operational errors by 35% and saving 200+ hours</li>
-                    <li>Second highest score from Gambella University</li>
+                    <li>Promoted twice in 18 months, IS Trainee to Officer III</li>
+                    <li>Data work supporting 1,800+ branches</li>
+                    <li>99.8% data migration accuracy</li>
+                    <li>Second highest score, Gambella University</li>
                   </ul>
                 </div>
               </div>
@@ -3322,15 +3350,9 @@
 
             <div class="resume-section">
               <h3>References</h3>
-              <h4>Mr. Eyoas Atnafu</h4>
-              <p class="date-location">Head of Computer Science Department, Gambella University</p>
-              <p>Eyoatnafu123@gmail.com | +251 924 010 204</p>
-              <h4>Dr. Asrat Mulatu (Ph.D.)</h4>
-              <p class="date-location">Acting ICT Director, Addis Ababa Science and Technology University</p>
-              <p>ictd@aastu.edu.et</p>
-              <h4>Mr. Abebe Alambo Tona</h4>
-              <p class="date-location">Lecturer (Master's Degree in Computer Science), Gambella University</p>
-              <p>abebealambo@gmail.com | +251 911 500 918, +251 917 190 502</p>
+              <p class="resume-ref-line">Mr. Eyoas Atnafu — Head of Computer Science Department, Gambella University — Eyoatnafu123@gmail.com, +251 924 010 204</p>
+              <p class="resume-ref-line">Dr. Asrat Mulatu (Ph.D.) — Acting ICT Director, Addis Ababa Science and Technology University — ictd@aastu.edu.et</p>
+              <p class="resume-ref-line">Mr. Abebe Alambo Tona — Lecturer (Master's Degree in Computer Science), Gambella University — abebealambo@gmail.com, +251 911 500 918, +251 917 190 502</p>
             </div>
           </div>
         </div>
@@ -3630,21 +3652,22 @@
           // Generate and download PDF resume — always light, paginated
           const element = document.getElementById("resumeContent");
 
-          // Force light theme for the capture so the PDF is always white-background
+          // Force light theme and desktop-width layout for the capture so the PDF is always one white-background page
+          element.classList.add("resume-capture");
+          const originalWidth = element.style.width;
+          element.style.width = '800px';
           const wasDarkMode = document.body.classList.contains("dark-mode");
           if (wasDarkMode) {
             document.body.classList.remove("dark-mode");
           }
 
           // Store original styles
-          const originalPadding = element.style.padding;
           const originalMargin = element.style.margin;
           const originalBoxShadow = element.style.boxShadow;
           const originalBorderRadius = element.style.borderRadius;
           const originalBackground = element.style.background;
           const originalColor = element.style.color;
 
-          element.style.padding = '0.5in';
           element.style.margin = '0';
           element.style.boxShadow = 'none';
           element.style.borderRadius = '0';
@@ -3652,7 +3675,7 @@
           element.style.color = '#1a1a1a';
 
           const opt = {
-            margin: 0.5,
+            margin: 0.4,
             filename: 'Gurmu_Demuma_Resume.pdf',
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: {
@@ -3667,11 +3690,12 @@
               orientation: 'portrait',
               compress: true
             },
-            pagebreak: { mode: ['css', 'legacy'] }
+            pagebreak: { mode: 'avoid-all' }
           };
 
           const restoreStyles = function() {
-            element.style.padding = originalPadding;
+            element.classList.remove("resume-capture");
+            element.style.width = originalWidth;
             element.style.margin = originalMargin;
             element.style.boxShadow = originalBoxShadow;
             element.style.borderRadius = originalBorderRadius;

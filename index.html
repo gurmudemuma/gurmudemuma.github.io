@@ -489,6 +489,61 @@
         gap: 0.5rem;
       }
 
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-shot {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        margin-bottom: 1rem;
+      }
+
+      .project-shot-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .project-shot-gallery figure {
+        margin: 0;
+      }
+
+      .project-shot-gallery img {
+        display: block;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .project-shot-gallery figcaption {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 0.4rem;
+        text-align: center;
+      }
+
+      .project-link {
+        display: inline-block;
+        margin-top: 1rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .project-link:hover {
+        text-decoration: underline;
+      }
+
+      .project-link i {
+        margin-right: 0.4rem;
+      }
+
       /* Skills Section Styles */
       .skills-grid {
         display: grid;
@@ -1959,6 +2014,11 @@
         border-left-color: var(--dark-accent-emerald);
       }
 
+      body.dark-mode .project-shot,
+      body.dark-mode .project-shot-gallery img {
+        border-color: var(--dark-border);
+      }
+
       body.dark-mode .highlight-metric,
       body.dark-mode .project-card,
       body.dark-mode .tool-item,
@@ -2619,6 +2679,7 @@
           <a href="#" class="nav-item" data-section="about"><i class="fas fa-user"></i> <span>About</span></a>
           <a href="#" class="nav-item" data-section="experience"><i class="fas fa-briefcase"></i> <span>Experience</span></a>
           <a href="#" class="nav-item" data-section="education"><i class="fas fa-graduation-cap"></i> <span>Education</span></a>
+          <a href="#" class="nav-item" data-section="projects"><i class="fas fa-folder-open"></i> <span>Projects</span></a>
           <a href="#" class="nav-item" data-section="skills"><i class="fas fa-code"></i> <span>Skills</span></a>
           <a href="#" class="nav-item" data-section="certifications"><i class="fas fa-certificate"></i> <span>Certifications</span></a>
           <a href="#" class="nav-item" data-section="resume"><i class="fas fa-file-alt"></i> <span>Resume</span></a>
@@ -2913,11 +2974,132 @@
                 Developed a comprehensive system for recording and managing civil events with secure user authentication, data validation, and intuitive admin interfaces.
               </p>
               <div class="project-tech">
-                <span class="tech-tag">Django</span>
-                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL</span>
                 <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">REST APIs</span>
+                <span class="tech-tag">Bootstrap</span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="projects">
+          <h2 class="section-title">Projects</h2>
+
+          <div class="skills-intro">
+            <p class="section-lead">
+              A selection of projects from my GitHub repositories — each one built and tested hands-on, with real screenshots.
+            </p>
+          </div>
+
+          <div class="capstone-project" style="margin-bottom: 2rem">
+            <h3>Featured Project</h3>
+            <div class="project-card">
+              <img class="project-shot" src="projects/cvrs-home.jpg" alt="Civil and Vital Event Registration System — home page" loading="lazy" />
+              <h4>Web-based Civil and Vital Event Registration System</h4>
+              <p class="project-description">
+                Final-year capstone project: a complete system for recording births, deaths, marriages and divorces, with role-based dashboards for residents, kebele, town and system admins, a Pending &rarr; Verified &rarr; Approved workflow, and printable certificates. I recently reviewed the whole system, fixed its database schema, verify/approve/reject flows and secure password handling, built 39 missing pages, and verified every flow live against the database.
+              </p>
+              <div class="project-shot-gallery">
+                <figure>
+                  <img src="projects/cvrs-dashboard.jpg" alt="Admin dashboard with registration counts" loading="lazy" />
+                  <figcaption>Admin dashboard</figcaption>
+                </figure>
+                <figure>
+                  <img src="projects/cvrs-birth-list.jpg" alt="Birth records list" loading="lazy" />
+                  <figcaption>Birth records</figcaption>
+                </figure>
+                <figure>
+                  <img src="projects/cvrs-birth-form.jpg" alt="Birth registration form" loading="lazy" />
+                  <figcaption>Registration form</figcaption>
+                </figure>
+                <figure>
+                  <img src="projects/cvrs-certificate.jpg" alt="Issued birth certificate" loading="lazy" />
+                  <figcaption>Issued certificate</figcaption>
+                </figure>
+                <figure>
+                  <img src="projects/cvrs-login.jpg" alt="Secure login page" loading="lazy" />
+                  <figcaption>Secure login</figcaption>
+                </figure>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/web-based-civil-registry-system" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <div class="project-card">
+              <img class="project-shot" src="projects/proj-bankapp.jpg" alt="BankAppProject — Java RMI bank server code" loading="lazy" />
+              <h4>BankAppProject</h4>
+              <p class="project-description">
+                Java RMI bank application: remote banking services with an interest-calculation service and a MySQL-backed data layer.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">Java RMI</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/BankAppProject" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+
+            <div class="project-card">
+              <img class="project-shot" src="projects/proj-bankop.jpg" alt="BankOperation — Java bank GUI code" loading="lazy" />
+              <h4>BankOperation</h4>
+              <p class="project-description">
+                Maven Java bank application with a Swing desktop GUI, an RMI bank service and a scheduled interest service.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">Maven</span>
+                <span class="tech-tag">Swing</span>
+                <span class="tech-tag">Java RMI</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/BankOperation" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+
+            <div class="project-card">
+              <img class="project-shot" src="projects/proj-atm.jpg" alt="ATM — Java ATM program code" loading="lazy" />
+              <h4>ATM</h4>
+              <p class="project-description">
+                Console ATM in Java — check balance, deposit and withdraw, with colour ANSI terminal output.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Java</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/ATM" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+
+            <div class="project-card">
+              <img class="project-shot" src="projects/proj-gauss.jpg" alt="Gaussian elimination notebook code" loading="lazy" />
+              <h4>Gaussian Elimination</h4>
+              <p class="project-description">
+                Jupyter notebooks solving linear systems by Gaussian elimination — coursework from the Mathematics for Machine Learning and Data Science specialisation.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Jupyter Notebook</span>
+                <span class="tech-tag">NumPy</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/Programming-Assignment---Gaussian-Elimination" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
+            </div>
+
+            <div class="project-card">
+              <img class="project-shot" src="projects/proj-portfolio.jpg" alt="Personal portfolio website home page" loading="lazy" />
+              <h4>Personal Portfolio Website</h4>
+              <p class="project-description">
+                This website — a responsive single-page portfolio with a downloadable one-page CV, built with plain HTML, CSS and JavaScript.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <a class="project-link" href="https://github.com/gurmudemuma/gurmudemuma.github.io" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a>
             </div>
           </div>
         </div>
@@ -3329,7 +3511,7 @@
                   <h4>BSc in Computer Science</h4>
                   <p class="date-location">Gambella University | 2018 - 2022</p>
                   <p>Second highest score from Gambella University.</p>
-                  <p>Capstone: Web-based Civil and Vital Event Registration System (Django, PostgreSQL, JavaScript, REST APIs).</p>
+                  <p>Capstone: Web-based Civil and Vital Event Registration System (PHP, MySQL, JavaScript, Bootstrap).</p>
                 </div>
               </div>
 

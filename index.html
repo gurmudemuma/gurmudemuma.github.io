@@ -48,7 +48,6 @@
       gtag('js', new Date());
       gtag('config', 'G-V7Q26XTD8V');
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
       html {
         scroll-padding-top: 70px;
@@ -3435,7 +3434,7 @@
 
         <div class="section" id="resume">
           <h2 class="section-title">Resume</h2>
-          <a href="#" class="resume-download" id="downloadResume"><i class="fas fa-envelope"></i> Download Resume</a>
+          <a href="Gurmu_Demuma_Resume.pdf" class="resume-download" id="downloadResume" download="Gurmu_Demuma_Resume.pdf" target="_blank" rel="noopener"><i class="fas fa-envelope"></i> Download Resume</a>
 
           <div id="resumeContent">
             <div class="resume-header">
@@ -3849,76 +3848,9 @@
           }
         };
         
-        // Download Resume — generate and download the PDF directly
-        document.getElementById("downloadResume").addEventListener("click", function(e) {
-          e.preventDefault();
+        // Download Resume — direct link to the static one-page PDF file (Gurmu_Demuma_Resume.pdf).
+        // The button is a plain anchor now; no html2pdf generation on click.
 
-          // Generate and download PDF resume — always light, paginated
-          const element = document.getElementById("resumeContent");
-
-          // Force light theme and desktop-width layout for the capture so the PDF is always one white-background page
-          element.classList.add("resume-capture");
-          const originalWidth = element.style.width;
-          element.style.width = '720px';
-          const wasDarkMode = document.body.classList.contains("dark-mode");
-          if (wasDarkMode) {
-            document.body.classList.remove("dark-mode");
-          }
-
-          // Store original styles
-          const originalMargin = element.style.margin;
-          const originalBoxShadow = element.style.boxShadow;
-          const originalBorderRadius = element.style.borderRadius;
-          const originalBackground = element.style.background;
-          const originalColor = element.style.color;
-
-          element.style.margin = '0';
-          element.style.boxShadow = 'none';
-          element.style.borderRadius = '0';
-          element.style.background = '#ffffff';
-          element.style.color = '#1a1a1a';
-
-          const opt = {
-            margin: 0.4,
-            filename: 'Gurmu_Demuma_Resume.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              logging: false,
-              backgroundColor: '#ffffff'
-            },
-            jsPDF: {
-              unit: 'in',
-              format: 'letter',
-              orientation: 'portrait',
-              compress: true
-            },
-            pagebreak: { mode: 'avoid-all' }
-          };
-
-          const restoreStyles = function() {
-            element.classList.remove("resume-capture");
-            element.style.width = originalWidth;
-            element.style.margin = originalMargin;
-            element.style.boxShadow = originalBoxShadow;
-            element.style.borderRadius = originalBorderRadius;
-            element.style.background = originalBackground;
-            element.style.color = originalColor;
-            if (wasDarkMode) {
-              document.body.classList.add("dark-mode");
-            }
-          };
-
-          html2pdf().set(opt).from(element).save().then(restoreStyles).catch(function() {
-            restoreStyles();
-            alert("The resume download failed. Please contact me by email at gurmud5@gmail.com and I will send you my CV.");
-          });
-        });
-
-        
-
-        
         // Contact Form
         document.getElementById("contactForm").addEventListener("submit", function(e) {
           e.preventDefault();

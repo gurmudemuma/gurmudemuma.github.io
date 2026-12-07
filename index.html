@@ -497,9 +497,76 @@
       .project-shot {
         display: block;
         width: 100%;
-        border-radius: 8px;
+        filter: blur(1px) brightness(0.97) saturate(0.92);
+        transform: scale(1.01);
+        transition: filter 0.35s ease, transform 0.35s ease;
+      }
+
+      /* Browser-frame presentation for project screenshots:
+         soft shadow + dark gradient overshadow, slightly softened
+         at rest; sharpens and lifts on hover. */
+      .shot-frame {
+        border-radius: 12px;
+        overflow: hidden;
         border: 1px solid #e5e7eb;
-        margin-bottom: 1rem;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+        margin-bottom: 1.25rem;
+        background: #0f172a;
+      }
+
+      .shot-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        background: linear-gradient(#f1f3f5, #e9ecef);
+      }
+
+      .shot-bar span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .shot-bar span:nth-child(1) { background: #ff5f57; }
+      .shot-bar span:nth-child(2) { background: #febc2e; }
+      .shot-bar span:nth-child(3) { background: #28c840; }
+
+      .shot-view {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .shot-view::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10, 20, 40, 0.12) 0%, rgba(10, 20, 40, 0) 28%, rgba(10, 20, 40, 0) 62%, rgba(10, 20, 40, 0.30) 100%);
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+
+      .project-card:hover .shot-view img,
+      .project-shot-gallery figure:hover .shot-view img {
+        filter: none;
+        transform: scale(1.03);
+      }
+
+      .project-card:hover .shot-view::after,
+      .project-shot-gallery figure:hover .shot-view::after {
+        opacity: 0;
+      }
+
+      .shot-frame-sm .shot-bar {
+        height: 22px;
+        padding: 0 9px;
+        gap: 5px;
+      }
+
+      .shot-frame-sm .shot-bar span {
+        width: 8px;
+        height: 8px;
       }
 
       .project-shot-gallery {
@@ -516,8 +583,13 @@
       .project-shot-gallery img {
         display: block;
         width: 100%;
-        border-radius: 8px;
-        border: 1px solid #e5e7eb;
+        filter: blur(1px) brightness(0.97) saturate(0.92);
+        transform: scale(1.01);
+        transition: filter 0.35s ease, transform 0.35s ease;
+      }
+
+      .project-shot-gallery .shot-frame {
+        margin-bottom: 0;
       }
 
       .project-shot-gallery figcaption {
@@ -2013,9 +2085,13 @@
         border-left-color: var(--dark-accent-emerald);
       }
 
-      body.dark-mode .project-shot,
-      body.dark-mode .project-shot-gallery img {
+      body.dark-mode .shot-frame {
         border-color: var(--dark-border);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      body.dark-mode .shot-bar {
+        background: linear-gradient(#2a2f3a, #23272f);
       }
 
       body.dark-mode .highlight-metric,
@@ -2994,30 +3070,30 @@
           <div class="capstone-project" style="margin-bottom: 2rem">
             <h3>Featured Project</h3>
             <div class="project-card">
-              <img class="project-shot" src="projects/cvrs-home.jpg" alt="Civil and Vital Event Registration System — home page" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/cvrs-home.jpg" alt="Civil and Vital Event Registration System — home page" loading="lazy" /></div></div>
               <h4>Web-based Civil and Vital Event Registration System</h4>
               <p class="project-description">
                 Final-year capstone project: a complete system for recording births, deaths, marriages and divorces, with role-based dashboards for residents, kebele, town and system admins, a Pending &rarr; Verified &rarr; Approved workflow, and printable certificates. I recently reviewed the whole system, fixed its database schema, verify/approve/reject flows and secure password handling, built 39 missing pages, and verified every flow live against the database.
               </p>
               <div class="project-shot-gallery">
                 <figure>
-                  <img src="projects/cvrs-dashboard.jpg" alt="Admin dashboard with registration counts" loading="lazy" />
+                  <div class="shot-frame shot-frame-sm"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img src="projects/cvrs-dashboard.jpg" alt="Admin dashboard with registration counts" loading="lazy" /></div></div>
                   <figcaption>Admin dashboard</figcaption>
                 </figure>
                 <figure>
-                  <img src="projects/cvrs-birth-list.jpg" alt="Birth records list" loading="lazy" />
+                  <div class="shot-frame shot-frame-sm"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img src="projects/cvrs-birth-list.jpg" alt="Birth records list" loading="lazy" /></div></div>
                   <figcaption>Birth records</figcaption>
                 </figure>
                 <figure>
-                  <img src="projects/cvrs-birth-form.jpg" alt="Birth registration form" loading="lazy" />
+                  <div class="shot-frame shot-frame-sm"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img src="projects/cvrs-birth-form.jpg" alt="Birth registration form" loading="lazy" /></div></div>
                   <figcaption>Registration form</figcaption>
                 </figure>
                 <figure>
-                  <img src="projects/cvrs-certificate.jpg" alt="Issued birth certificate" loading="lazy" />
+                  <div class="shot-frame shot-frame-sm"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img src="projects/cvrs-certificate.jpg" alt="Issued birth certificate" loading="lazy" /></div></div>
                   <figcaption>Issued certificate</figcaption>
                 </figure>
                 <figure>
-                  <img src="projects/cvrs-login.jpg" alt="Secure login page" loading="lazy" />
+                  <div class="shot-frame shot-frame-sm"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img src="projects/cvrs-login.jpg" alt="Secure login page" loading="lazy" /></div></div>
                   <figcaption>Secure login</figcaption>
                 </figure>
               </div>
@@ -3033,7 +3109,7 @@
 
           <div class="projects-grid">
             <div class="project-card">
-              <img class="project-shot" src="projects/proj-bankapp.jpg" alt="BankAppProject — Java RMI bank server code" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/proj-bankapp.jpg" alt="BankAppProject — Java RMI bank server code" loading="lazy" /></div></div>
               <h4>BankAppProject</h4>
               <p class="project-description">
                 Java RMI bank application: remote banking services with an interest-calculation service and a MySQL-backed data layer.
@@ -3047,7 +3123,7 @@
             </div>
 
             <div class="project-card">
-              <img class="project-shot" src="projects/proj-bankop.jpg" alt="BankOperation — Java bank GUI code" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/proj-bankop.jpg" alt="BankOperation — Java bank GUI code" loading="lazy" /></div></div>
               <h4>BankOperation</h4>
               <p class="project-description">
                 Maven Java bank application with a Swing desktop GUI, an RMI bank service and a scheduled interest service.
@@ -3062,7 +3138,7 @@
             </div>
 
             <div class="project-card">
-              <img class="project-shot" src="projects/proj-atm.jpg" alt="ATM — Java ATM program code" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/proj-atm.jpg" alt="ATM — Java ATM program code" loading="lazy" /></div></div>
               <h4>ATM</h4>
               <p class="project-description">
                 Console ATM in Java — check balance, deposit and withdraw, with colour ANSI terminal output.
@@ -3074,7 +3150,7 @@
             </div>
 
             <div class="project-card">
-              <img class="project-shot" src="projects/proj-gauss.jpg" alt="Gaussian elimination notebook code" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/proj-gauss.jpg" alt="Gaussian elimination notebook code" loading="lazy" /></div></div>
               <h4>Gaussian Elimination</h4>
               <p class="project-description">
                 Jupyter notebooks solving linear systems by Gaussian elimination — coursework from the Mathematics for Machine Learning and Data Science specialisation.
@@ -3088,7 +3164,7 @@
             </div>
 
             <div class="project-card">
-              <img class="project-shot" src="projects/proj-portfolio.jpg" alt="Personal portfolio website home page" loading="lazy" />
+              <div class="shot-frame"><div class="shot-bar"><span></span><span></span><span></span></div><div class="shot-view"><img class="project-shot" src="projects/proj-portfolio.jpg" alt="Personal portfolio website home page" loading="lazy" /></div></div>
               <h4>Personal Portfolio Website</h4>
               <p class="project-description">
                 This website — a responsive single-page portfolio with a downloadable one-page CV, built with plain HTML, CSS and JavaScript.
